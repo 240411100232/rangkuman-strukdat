@@ -1,0 +1,8 @@
+<!doctype html><html lang="id" style="--h:150"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sorting 1: Bubble dan Selection</title><link rel="stylesheet" href="style.css"></head><body><main><nav><a href="search.html">Searching</a><a href="index.html">Daftar materi</a><a href="sorting-2.html">Sorting 2: Insertion dan Quick</a></nav><header><h1>🫧 Sorting 1: Bubble dan Selection</h1></header><h2>Bubble sort</h2><p>Bandingkan dua elemen bersebelahan, tukar jika urutannya salah, ulangi. O(n²).</p><pre><code>for k in range(1, len(lst)):
+    for i in range(len(lst) - 1):
+        if lst[i] &gt; lst[i+1]:
+            lst[i], lst[i+1] = lst[i+1], lst[i]</code></pre><h2>Selection sort</h2><p>Cari nilai terkecil dari bagian yang belum urut, tukar ke posisi depan. Bisa juga memakai nilai terbesar ke posisi belakang. O(n²).</p><pre><code>for i in range(len(lst) - 1):
+    m = i
+    for j in range(i+1, len(lst)):
+        if lst[j] &lt; lst[m]: m = j
+    lst[i], lst[m] = lst[m], lst[i]</code></pre><h2>Soal latihan</h2><ol><li>(Tambahan) Hasil pass pertama bubble sort pada [5,1,4,2,8]?<details><summary>Lihat jawaban</summary>[1,4,2,5,8]</details></li><li>(Tambahan) Hasil langkah pertama selection sort pada [8,5,7,1,9,3]?<details><summary>Lihat jawaban</summary>[1,5,7,8,9,3]</details></li></ol><nav><a href="search.html">Searching</a><a href="index.html">Daftar materi</a><a href="sorting-2.html">Sorting 2: Insertion dan Quick</a></nav></main></body></html>

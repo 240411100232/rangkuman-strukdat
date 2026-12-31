@@ -1,0 +1,11 @@
+<!doctype html><html lang="id" style="--h:195"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Searching</title><link rel="stylesheet" href="style.css"></head><body><main><nav><a href="ekspresi.html">Infix, Prefix, dan Postfix</a><a href="index.html">Daftar materi</a><a href="sorting-1.html">Sorting 1: Bubble dan Selection</a></nav><header><h1>🔍 Searching</h1></header><h2>Linear search</h2><p>Memeriksa elemen satu per satu sampai ketemu atau habis. Data tidak harus urut. Kompleksitas O(n).</p><pre><code>def linear(data, x):
+    for i in range(len(data)):
+        if data[i] == x: return i
+    return -1</code></pre><h2>Binary search</h2><p>Hanya untuk data <b>terurut</b>. Bandingkan dengan nilai tengah, lalu buang separuh data. Kompleksitas O(log n).</p><pre><code>def binary(data, x):
+    kiri, kanan = 0, len(data) - 1
+    while kiri &lt;= kanan:
+        tengah = (kiri + kanan) // 2
+        if data[tengah] == x: return tengah
+        if x &lt; data[tengah]: kanan = tengah - 1
+        else: kiri = tengah + 1
+    return -1</code></pre><h2>Soal latihan</h2><ol><li>Untuk [1,7,11,23,39,43,56]: indeks pertama, terakhir, dan len?<details><summary>Lihat jawaban</summary>0, 6, dan 7</details></li><li>(Tambahan) Cari 37 di [20,35,37,40,45,50,51,55,67] dengan binary search. Nilai tengah yang dicek?<details><summary>Lihat jawaban</summary>45, 35, lalu 37 (indeks 2)</details></li></ol><nav><a href="ekspresi.html">Infix, Prefix, dan Postfix</a><a href="index.html">Daftar materi</a><a href="sorting-1.html">Sorting 1: Bubble dan Selection</a></nav></main></body></html>

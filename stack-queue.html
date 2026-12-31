@@ -1,0 +1,64 @@
+<!doctype html><html lang="id" style="--h:230"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stack dan Queue</title><link rel="stylesheet" href="style.css"></head><body><main><nav><span></span><a href="index.html">Daftar materi</a><a href="ekspresi.html">Infix, Prefix, dan Postfix</a></nav><header><h1>📚 Stack dan Queue</h1></header><h2>Stack (LIFO)</h2><p>Data masuk dan keluar dari ujung yang sama, yaitu <b>top</b>. Ujung lainnya disebut base. Yang terakhir masuk keluar pertama.</p><ul><li><code>push(x)</code> menambah ke top, <code>pop()</code> mengambil dari top</li><li><code>peek()</code> melihat top tanpa menghapus</li><li><code>isEmpty()</code> cek kosong, <code>size()</code> jumlah item</li></ul><pre><code>class Stack:
+    def __init__(self): self.items = []
+    def isEmpty(self): return self.items == []
+    def push(self, x): self.items.append(x)
+    def pop(self): return self.items.pop()
+    def peek(self): return self.items[-1]
+    def size(self): return len(self.items)</code></pre><h2>Queue (FIFO)</h2><p>Data masuk dari <b>rear</b> dan keluar dari <b>front</b>, seperti antrean. <code>enqueue</code> menambah, <code>dequeue</code> mengambil.</p><pre><code>class Queue:
+    def __init__(self): self.items = []
+    def isEmpty(self): return self.items == []
+    def enqueue(self, x): self.items.insert(0, x)
+    def dequeue(self): return self.items.pop()
+    def size(self): return len(self.items)</code></pre><h2>Deque</h2><p>Antrean dua ujung: bisa tambah dan hapus di depan maupun belakang.</p><pre><code>class Deque:
+    def __init__(self): self.items = []
+    def isEmpty(self): return self.items == []
+    def addFront(self, x): self.items.append(x)
+    def addRear(self, x): self.items.insert(0, x)
+    def removeFront(self): return self.items.pop()
+    def removeRear(self): return self.items.pop(0)
+    def size(self): return len(self.items)</code></pre><h2>Soal latihan</h2><ol><li>Stack adalah? A. FIFO, B. LIFO, C. pohon, D. graf<details><summary>Lihat jawaban</summary>B. LIFO</details></li><li>Operasi utama Stack? A. Insert/Delete, B. Push/Pop, C. Enqueue/Dequeue, D. Search/Sort<details><summary>Lihat jawaban</summary>B. Push dan Pop</details></li><li>Stack [10, 20, 30]: elemen terakhir dimasukkan?<details><summary>Lihat jawaban</summary>30</details></li><li>pop() pada [5, 8, 12, 20] mengeluarkan?<details><summary>Lihat jawaban</summary>20</details></li><li>Push A, Push B, Push C, Pop, Pop, Push D. Isi akhir?<details><summary>Lihat jawaban</summary>[A, D]</details></li><li>Push 10, Push 15, Push 20, Pop, Push 25. Isi akhir?<details><summary>Lihat jawaban</summary>[10, 15, 25]</details></li></ol><h2>Soal program</h2><p>Semua jawaban memakai class Stack di atas.</p><h3>Cek palindrome ("KATAK")</h3><details><summary>Lihat jawaban</summary><pre><code>def palindrome(kata):
+    s = Stack()
+    for h in kata: s.push(h)
+    balik = &quot;&quot;
+    while not s.isEmpty(): balik += s.pop()
+    return &quot;Palindrome&quot; if balik == kata else &quot;Bukan palindrome&quot;
+
+print(palindrome(&quot;KATAK&quot;))</code></pre></details><h3>Simulasi Undo (contoh: Halo, Dunia, Belajar Stack, UNDO menghasilkan Dunia)</h3><details><summary>Lihat jawaban</summary><pre><code>s = Stack()
+while True:
+    teks = input(&quot;Input (kosong = selesai): &quot;)
+    if teks == &quot;&quot;: break
+    if teks == &quot;UNDO&quot;:
+        if not s.isEmpty(): s.pop()
+        if not s.isEmpty(): print(s.peek())
+    else:
+        s.push(teks)</code></pre></details><h3>Balik urutan kata</h3><details><summary>Lihat jawaban</summary><pre><code>s = Stack()
+for k in &quot;Saya belajar struktur data&quot;.split(): s.push(k)
+while not s.isEmpty(): print(s.pop(), end=&quot; &quot;)</code></pre></details><h3>Hitung jumlah elemen tanpa len()</h3><details><summary>Lihat jawaban</summary><pre><code>s = Stack()
+for x in [4, 7, 9]: s.push(x)
+jumlah = 0
+while not s.isEmpty():
+    s.pop()
+    jumlah += 1
+print(jumlah)</code></pre></details><h3>Hapus angka 30 dari [10, 20, 30, 40, 50] tanpa merusak urutan</h3><details><summary>Lihat jawaban</summary><pre><code>s, bantu = Stack(), Stack()
+for x in [10, 20, 30, 40, 50]: s.push(x)
+while not s.isEmpty():
+    x = s.pop()
+    if x != 30: bantu.push(x)
+while not bantu.isEmpty(): s.push(bantu.pop())
+print(s.items)</code></pre></details><h3>Parkiran mobil (maks. 5)</h3><details><summary>Lihat jawaban</summary><pre><code>p = Stack()
+while True:
+    m = input(&quot;masuk / keluar / stop: &quot;)
+    if m == &quot;stop&quot;: break
+    if m == &quot;masuk&quot;:
+        if p.size() == 5: print(&quot;Parkiran penuh&quot;)
+        else: p.push(input(&quot;Plat: &quot;))
+    elif m == &quot;keluar&quot;:
+        print(&quot;Kosong&quot; if p.isEmpty() else p.pop() + &quot; keluar&quot;)</code></pre></details><h3>Tumpukan buku perpustakaan</h3><details><summary>Lihat jawaban</summary><pre><code>b = Stack()
+while True:
+    m = input(&quot;1 tambah, 2 ambil, 3 atas, 4 semua, 0 selesai: &quot;)
+    if m == &quot;0&quot;: break
+    if m == &quot;1&quot;: b.push(input(&quot;Judul: &quot;))
+    elif b.isEmpty(): print(&quot;Tumpukan kosong&quot;)
+    elif m == &quot;2&quot;: print(b.pop())
+    elif m == &quot;3&quot;: print(b.peek())
+    elif m == &quot;4&quot;: print(b.items[::-1])</code></pre></details><h2>Soal latihan</h2><ol><li>(Tambahan) enqueue 1, 2, 3 lalu dequeue. Apa yang keluar?<details><summary>Lihat jawaban</summary>1</details></li></ol><nav><span></span><a href="index.html">Daftar materi</a><a href="ekspresi.html">Infix, Prefix, dan Postfix</a></nav></main></body></html>

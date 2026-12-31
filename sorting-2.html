@@ -1,0 +1,19 @@
+<!doctype html><html lang="id" style="--h:25"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sorting 2: Insertion dan Quick</title><link rel="stylesheet" href="style.css"></head><body><main><nav><a href="sorting-1.html">Sorting 1: Bubble dan Selection</a><a href="index.html">Daftar materi</a><a href="hashing.html">Hashing</a></nav><header><h1>⚡ Sorting 2: Insertion dan Quick</h1></header><h2>Insertion sort</h2><p>Bagian kiri dianggap sudah urut; ambil data berikutnya dan sisipkan di posisi yang benar. O(n²).</p><pre><code>for i in range(1, len(lst)):
+    nilai, hole = lst[i], i
+    while hole &gt; 0 and lst[hole-1] &gt; nilai:
+        lst[hole] = lst[hole-1]
+        hole -= 1
+    lst[hole] = nilai</code></pre><h2>Quick sort</h2><p>Divide and conquer: pilih pivot, pisahkan yang lebih kecil dan lebih besar, lalu urutkan tiap bagian. Rata-rata O(n log n), terburuk O(n²).</p><pre><code>def partition(A, start, end):
+    pivot, p = A[end], start
+    for i in range(start, end):
+        if A[i] &lt;= pivot:
+            A[i], A[p] = A[p], A[i]
+            p += 1
+    A[p], A[end] = A[end], A[p]
+    return p
+
+def quickSort(A, start, end):
+    if start &lt; end:
+        p = partition(A, start, end)
+        quickSort(A, start, p-1)
+        quickSort(A, p+1, end)</code></pre><h2>Soal latihan</h2><ol><li>Pivot nanti diletakkan di mana?<details><summary>Lihat jawaban</summary>Di posisi akhirnya: antara kelompok ≤ pivot dan kelompok > pivot (indeks pIndex).</details></li><li>(Tambahan) Partisi [7,2,1,6,8,5,3,4] dengan pivot 4?<details><summary>Lihat jawaban</summary>[2,1,3,4,8,5,7,6]</details></li></ol><nav><a href="sorting-1.html">Sorting 1: Bubble dan Selection</a><a href="index.html">Daftar materi</a><a href="hashing.html">Hashing</a></nav></main></body></html>

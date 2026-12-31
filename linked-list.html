@@ -1,0 +1,28 @@
+<!doctype html><html lang="id" style="--h:210"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linked List</title><link rel="stylesheet" href="style.css"></head><body><main><nav><a href="hashing.html">Hashing</a><a href="index.html">Daftar materi</a><a href="tree.html">Tree</a></nav><header><h1>🔗 Linked List</h1></header><p>Kumpulan <b>node</b>. Tiap node berisi data dan referensi ke node berikutnya. <b>Head</b> menunjuk node pertama; akhir list bernilai None. Pada <b>doubly linked list</b>, node juga menunjuk node sebelumnya.</p><pre><code>class Node:
+    def __init__(self, data):
+        self.data, self.next = data, None
+
+class UnorderedList:
+    def __init__(self): self.head = None
+    def add(self, x):          # tambah di depan
+        n = Node(x)
+        n.next, self.head = self.head, n
+    def size(self):
+        cur, n = self.head, 0
+        while cur: n, cur = n+1, cur.next
+        return n
+    def search(self, x):
+        cur = self.head
+        while cur:
+            if cur.data == x: return True
+            cur = cur.next
+        return False
+    def remove(self, x):
+        prev, cur = None, self.head
+        while cur and cur.data != x:
+            prev, cur = cur, cur.next
+        if cur is None: return
+        if prev is None: self.head = cur.next
+        else: prev.next = cur.next</code></pre><h2>Tambahan untuk doubly linked list</h2><pre><code># di dalam add(), setelah n.next diisi
+n.prev = None
+if n.next: n.next.prev = n</code></pre><h2>Soal latihan</h2><ol><li>(Tambahan) add 31, 77, 17 berurutan. Isi list?<details><summary>Lihat jawaban</summary>Head → 17 → 77 → 31 → None</details></li><li>(Tambahan) Mengapa remove() butuh previous?<details><summary>Lihat jawaban</summary>Agar node sebelumnya bisa disambungkan ke node setelah yang dihapus.</details></li></ol><nav><a href="hashing.html">Hashing</a><a href="index.html">Daftar materi</a><a href="tree.html">Tree</a></nav></main></body></html>
